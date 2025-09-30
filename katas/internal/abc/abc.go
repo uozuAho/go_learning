@@ -57,15 +57,6 @@ func FindBlockWithLetter(blocks []Block, letter byte) int {
 	return -1
 }
 
-func idxOf(blocks []Block, block Block) int {
-	for i, b := range blocks {
-		if b == block {
-			return i
-		}
-	}
-	return -1
-}
-
 func RmIdx(blocks []Block, idx int) ([]Block, error) {
 	if idx < 0 || idx > len(blocks)-1 {
 		return nil, errors.New("out of range")
@@ -76,25 +67,20 @@ func RmIdx(blocks []Block, idx int) ([]Block, error) {
 	}
 }
 
-// func CanMakeWord(word string) bool {
-// 	myBlocks := CopyBlocks(DefaultBlocks[:])
-// 	for i := 0; i < len(word); i++ {
-// 		// weFoundIt := false
-// 		// var foundBlock Block
-// 		// for _, block := range myBlocks {
-// 		// 	if block.HasLetter(word[i]) {
-// 		// 		foundBlock = block
-// 		// 		weFoundIt = true
-// 		// 		break
-// 		// 	}
-// 		// }
-// 		// if weFoundIt {
-// 		// 	newBlocks, err := rm(myBlocks, foundBlock)
-// 		// 	if err != nil {
-// 		// 		panic("asdf")
-// 		// 	}
-// 		// 	myBlocks = newBlocks
-// 		// }
-// 	}
-// 	return false
-// }
+func CanMakeWord(word string) bool {
+	myBlocks := CopyBlocks(DefaultBlocks[:])
+	for i := 0; i < len(word); i++ {
+		ch := word[i]
+		idx := FindBlockWithLetter(myBlocks, ch)
+		if idx == -1 {
+			return false
+		} else {
+			newBlocks, err := RmIdx(myBlocks, idx)
+			if err != nil {
+				panic(err)
+			}
+			myBlocks = newBlocks
+		}
+	}
+	return true
+}
