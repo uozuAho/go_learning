@@ -67,6 +67,10 @@ func TestCanMakeWord(t *testing.T) {
 		{"A", true},
 		{"BARK", true},
 		{"BOOK", false},
+		{"TREAT", true},
+		{"COMMON", false},
+		{"SQUAD", true},
+		{"CONFUSE", true},
 	}
 
 	for _, tt := range tests {
