@@ -53,7 +53,7 @@ func TestRmIdx(t *testing.T) {
 		{'B', 'O'},
 		{'X', 'K'},
 	}
-	newBlocks, _ := RmIdx(blocks[:], 0)
+	newBlocks, _ := RemoveAt(blocks[:], 0)
 	if newBlocks[0] != blocks[1] {
 		t.Error()
 	}

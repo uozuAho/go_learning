@@ -10,16 +10,10 @@ type Block struct {
 }
 
 func (b Block) HasLetter(letter byte) bool {
-	if b.Letter1 == letter {
-		return true
-	}
-	if b.Letter2 == letter {
-		return true
-	}
-	return false
+	return b.Letter1 == letter || b.Letter2 == letter
 }
 
-var DefaultBlocks = [...]Block{
+var DefaultBlocks = []Block{
 	{'B', 'O'},
 	{'X', 'K'},
 	{'D', 'Q'},
@@ -44,7 +38,7 @@ var DefaultBlocks = [...]Block{
 
 func CopyBlocks(blocks []Block) []Block {
 	s := make([]Block, len(blocks))
-	copy(s, blocks[:])
+	copy(s, blocks)
 	return s
 }
 
@@ -57,29 +51,28 @@ func FindBlockWithLetter(blocks []Block, letter byte) int {
 	return -1
 }
 
-func RmIdx(blocks []Block, idx int) ([]Block, error) {
+func RemoveAt(blocks []Block, idx int) ([]Block, error) {
 	if idx < 0 || idx > len(blocks)-1 {
 		return nil, errors.New("out of range")
 	} else {
-		newBlocks := blocks[:]
-		newBlocks[idx] = newBlocks[len(newBlocks)-1]
-		return newBlocks[:len(newBlocks)-1], nil
+		blocks[idx] = blocks[len(blocks)-1]
+		return blocks[:len(blocks)-1], nil
 	}
 }
 
 func CanMakeWord(word string) bool {
-	myBlocks := CopyBlocks(DefaultBlocks[:])
+	blocks := CopyBlocks(DefaultBlocks[:])
 	for i := 0; i < len(word); i++ {
 		ch := word[i]
-		idx := FindBlockWithLetter(myBlocks, ch)
+		idx := FindBlockWithLetter(blocks, ch)
 		if idx == -1 {
 			return false
 		} else {
-			newBlocks, err := RmIdx(myBlocks, idx)
+			newBlocks, err := RemoveAt(blocks, idx)
 			if err != nil {
 				panic(err)
 			}
-			myBlocks = newBlocks
+			blocks = newBlocks
 		}
 	}
 	return true
