@@ -11,4 +11,4 @@ test:
 	go test ./...
 
 run:
-	go run ./cmd/mycli
+	go run ./cmd/mycli $(ARGS)
