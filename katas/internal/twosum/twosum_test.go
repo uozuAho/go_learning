@@ -14,7 +14,7 @@ func areEqual(a, b []int) bool {
 	return true
 }
 
-func TestTwoSum(t *testing.T) {
+func TestNaiveTwoSum(t *testing.T) {
 	tests := []struct {
 		nums     []int
 		target   int
@@ -27,7 +27,7 @@ func TestTwoSum(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run("", func(t *testing.T) {
-			if got := TwoSum(tt.nums, tt.target); !areEqual(got, tt.expected) {
+			if got := NaiveTwoSum(tt.nums, tt.target); !areEqual(got, tt.expected) {
 				t.Errorf("TwoSum(%v,%v) = %v; want %v", tt.nums, tt.target, got, tt.expected)
 			}
 		})
