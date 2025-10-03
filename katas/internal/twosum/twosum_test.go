@@ -9,7 +9,7 @@ var TwoSumImpls = []struct {
 	fn   TwoSumFunc
 }{
 	{"NaiveTwoSum", NaiveTwoSum},
-	{"NaiveTwoSum2", NaiveTwoSum2},
+	{"SortThenBinSearchTwoSum", SortThenBinSearchTwoSum},
 }
 
 func areEqual(a, b []int) bool {
@@ -39,6 +39,31 @@ func TestTwoSum(t *testing.T) {
 			t.Run(impl.name, func(t *testing.T) {
 				if got := impl.fn(tt.nums, tt.target); !areEqual(got, tt.expected) {
 					t.Errorf("%s(%v,%v) = %v; want %v", impl.name, tt.nums, tt.target, got, tt.expected)
+				}
+			})
+		}
+	}
+}
+
+func BenchmarkTwoSum_WorstCase(b *testing.B) {
+	// worst case: search all pairs. Target = 1, nums = all zeros
+	cases := []struct {
+		name string
+		size int
+	}{
+		{"10", 10},
+		{"100", 100},
+		{"1000", 1000},
+	}
+
+	for _, impl := range TwoSumImpls {
+		for _, c := range cases {
+			size := c.size
+			zeros := make([]int, size)
+
+			b.Run(impl.name+c.name, func(b *testing.B) {
+				for b.Loop() {
+					impl.fn(zeros, 1)
 				}
 			})
 		}
