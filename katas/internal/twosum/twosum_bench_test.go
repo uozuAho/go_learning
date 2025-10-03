@@ -2,9 +2,24 @@ package twosum
 
 import "testing"
 
-func BenchmarkNaiveTwoSum(b *testing.B) {
-	nums := []int{1, 2, 3, 4, 5, 6, 7, 8}
-	for b.Loop() {
-		NaiveTwoSum(nums, 3)
+func BenchmarkNaiveTwoSum_WorstCase(b *testing.B) {
+	cases := []struct {
+		name string
+		size int
+	}{
+		{"10", 10},
+		{"100", 100},
+		{"1000", 1000},
+	}
+
+	for _, c := range cases {
+		size := c.size
+		zeros := make([]int, size)
+
+		b.Run(c.name, func(b *testing.B) {
+			for b.Loop() {
+				NaiveTwoSum(zeros, 1) // worst case: search all pairs
+			}
+		})
 	}
 }
