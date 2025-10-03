@@ -2,6 +2,16 @@ package twosum
 
 import "testing"
 
+type TwoSumFunc func([]int, int) []int
+
+var TwoSumImpls = []struct {
+	name string
+	fn   TwoSumFunc
+}{
+	{"NaiveTwoSum", NaiveTwoSum},
+	{"NaiveTwoSum2", NaiveTwoSum2},
+}
+
 func areEqual(a, b []int) bool {
 	if len(a) != len(b) {
 		return false
@@ -14,7 +24,7 @@ func areEqual(a, b []int) bool {
 	return true
 }
 
-func TestNaiveTwoSum(t *testing.T) {
+func TestTwoSum(t *testing.T) {
 	tests := []struct {
 		nums     []int
 		target   int
@@ -24,12 +34,13 @@ func TestNaiveTwoSum(t *testing.T) {
 		{[]int{3, 2, 4}, 6, []int{1, 2}},
 		{[]int{3, 3}, 6, []int{0, 1}},
 	}
-
 	for _, tt := range tests {
-		t.Run("", func(t *testing.T) {
-			if got := NaiveTwoSum(tt.nums, tt.target); !areEqual(got, tt.expected) {
-				t.Errorf("TwoSum(%v,%v) = %v; want %v", tt.nums, tt.target, got, tt.expected)
-			}
-		})
+		for _, impl := range TwoSumImpls {
+			t.Run(impl.name, func(t *testing.T) {
+				if got := impl.fn(tt.nums, tt.target); !areEqual(got, tt.expected) {
+					t.Errorf("%s(%v,%v) = %v; want %v", impl.name, tt.nums, tt.target, got, tt.expected)
+				}
+			})
+		}
 	}
 }
