@@ -10,5 +10,9 @@ fmt:
 test:
 	go test ./...
 
+bench:
+	@echo "goto dir and run go test -bench=. -benchmem"
+	@echo "or run go test -bench=. -benchmem ./path/dir/benches"
+
 run:
 	go run ./cmd/mycli $(ARGS)
