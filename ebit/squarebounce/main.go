@@ -1,3 +1,24 @@
+// Ways to draw a square. From ChatGPT:
+//
+// - Image.Fill: Fast, simple, good for solid rectangles
+//
+// - ebitenutil.DrawRect / DrawRectI
+//   - Convenience helpers for quick drawing / debugging
+//
+// - Sub-image sprites / sprite sheets
+//
+// - DrawTriangles (mesh)
+//   - flexible and fast for batching
+//   - TODO what does batching mean?
+//
+// - vector (ebiten/v2/vector)
+//
+// - CPU-side vector drawing, supports stroked/fill shapes with path
+// operations and anti-aliasing
+//
+// - Shaders (GPU)
+// - Composite primitives: lines, triangles, scaled images (useful for
+// borders/corners)
 package main
 
 import (
@@ -27,11 +48,11 @@ func (g *Game) Update() error {
 
 func (g *Game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.Black)
-	g.drawSquareUsingImage(g.square, screen)
+	g.drawImageFill(g.square, screen)
 }
 
-func (g *Game) drawSquareUsingImage(square *MySquare, screen *ebiten.Image) {
-	// Lazy-create the square image
+// Image.Fill
+func (g *Game) drawImageFill(square *MySquare, screen *ebiten.Image) {
 	if g.squareImg == nil {
 		img := ebiten.NewImage(square.Size, square.Size)
 		img.Fill(color.White)
