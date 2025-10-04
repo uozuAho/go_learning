@@ -2,7 +2,7 @@ package twosum
 
 import "sort"
 
-// N^2
+// N^2, mem 0
 // given a list of ints and target, find _the_ pair of
 // numbers that add to the target, and return their indices
 func NaiveTwoSum(nums []int, target int) []int {
@@ -16,7 +16,7 @@ func NaiveTwoSum(nums []int, target int) []int {
 	return []int{-1, -1}
 }
 
-// NlogN
+// NlogN, mem N
 // sorts nums, then uses binary search to find the two values that sum to the
 // target. Returns the original slice indices of the two values.
 func SortThenBinSearchTwoSum(nums []int, target int) []int {
@@ -45,6 +45,20 @@ func SortThenBinSearchTwoSum(nums []int, target int) []int {
 				hi = mid - 1
 			}
 		}
+	}
+	return []int{-1, -1}
+}
+
+// N, mem N
+func MapTwoSum(nums []int, target int) []int {
+	// num : idx
+	m := make(map[int]int)
+	for idx, num := range nums {
+		want := target - num
+		if otherIdx, ok := m[want]; ok {
+			return []int{otherIdx, idx}
+		}
+		m[num] = idx
 	}
 	return []int{-1, -1}
 }

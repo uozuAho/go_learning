@@ -10,6 +10,7 @@ var TwoSumImpls = []struct {
 }{
 	{"NaiveTwoSum", NaiveTwoSum},
 	{"SortThenBinSearchTwoSum", SortThenBinSearchTwoSum},
+	{"MapTwoSum", MapTwoSum},
 }
 
 func areEqual(a, b []int) bool {
