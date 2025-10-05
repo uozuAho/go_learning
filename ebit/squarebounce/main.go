@@ -36,9 +36,9 @@ type MySquare struct {
 }
 
 type Game struct {
-	squareImg *ebiten.Image
-	whiteImg  *ebiten.Image
-	square    *MySquare
+	imgFillImg       *ebiten.Image // image storage for Image.Fill-based drawing
+	trianglesTexture *ebiten.Image // 'texture' for triangle-based drawing
+	square           *MySquare
 }
 
 func (g *Game) Update() error {
@@ -50,43 +50,38 @@ func (g *Game) Update() error {
 
 func (g *Game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.Black)
-	g.drawImageFill(g.square, screen)
-	g.drawTrianglesSquare(g.square, screen)
+	g.drawUsingImageFill(&MySquare{Size: 64, X: 10, Y: 10}, screen)
+	g.drawUsingTriangles(&MySquare{Size: 40, X: 100, Y: 10}, screen)
 }
 
-// Image.Fill
-func (g *Game) drawImageFill(square *MySquare, screen *ebiten.Image) {
-	if g.squareImg == nil {
+func (g *Game) drawUsingImageFill(square *MySquare, screen *ebiten.Image) {
+	if g.imgFillImg == nil {
 		img := ebiten.NewImage(square.Size, square.Size)
 		img.Fill(color.White)
-		g.squareImg = img
+		g.imgFillImg = img
 	}
 
 	op := &ebiten.DrawImageOptions{}
 	op.GeoM.Translate(square.X, square.Y)
-	screen.DrawImage(g.squareImg, op)
+	screen.DrawImage(g.imgFillImg, op)
 }
 
-// drawTrianglesSquare draws a solid white square using vertices and DrawTriangles.
-// It uses a 1x1 white image as the texture and per-vertex colors to produce a
-// solid-colored quad (two triangles).
-func (g *Game) drawTrianglesSquare(square *MySquare, screen *ebiten.Image) {
+func (g *Game) drawUsingTriangles(square *MySquare, screen *ebiten.Image) {
 	if square == nil {
 		return
 	}
 
-	if g.whiteImg == nil {
-		// tiny white texture used for vertex-colored triangles
+	if g.trianglesTexture == nil {
 		img := ebiten.NewImage(1, 1)
 		img.Fill(color.White)
-		g.whiteImg = img
+		g.trianglesTexture = img
 	}
 
 	x := float32(square.X)
 	y := float32(square.Y)
 	s := float32(square.Size)
 
-	// 4 vertices: top-left, top-right, bottom-left, bottom-right
+	// quad: 4 vertices
 	verts := []ebiten.Vertex{
 		{DstX: x, DstY: y, SrcX: 0, SrcY: 0, ColorR: 1, ColorG: 1, ColorB: 1, ColorA: 1},
 		{DstX: x + s, DstY: y, SrcX: 1, SrcY: 0, ColorR: 1, ColorG: 1, ColorB: 1, ColorA: 1},
@@ -98,7 +93,7 @@ func (g *Game) drawTrianglesSquare(square *MySquare, screen *ebiten.Image) {
 	idx := []uint16{0, 1, 2, 1, 3, 2}
 
 	opts := &ebiten.DrawTrianglesOptions{}
-	screen.DrawTriangles(verts, idx, g.whiteImg, opts)
+	screen.DrawTriangles(verts, idx, g.trianglesTexture, opts)
 }
 
 func (g *Game) Layout(outsideWidth, outsideHeight int) (screenWidth, screenHeight int) {
