@@ -1,4 +1,4 @@
-module github.com/yourname/squarebounce
+module github.com/yourname/squaredraw
 
 go 1.24.1
 

@@ -1,3 +1,3 @@
 # Ebiten demos
 
-All copied from https://ebitengine.org/
+Many copied from https://ebitengine.org/
