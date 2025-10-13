@@ -1,21 +1,21 @@
 package abc
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
 
 // I'm testing internals cos I'm still learning go
 
 func TestHasLetter(t *testing.T) {
 	b := Block{'B', 'R'}
-	if !b.HasLetter('B') {
-		t.Error()
-	}
+	assert.True(t, b.HasLetter('B'))
 }
 
 func TestHasLetterNot(t *testing.T) {
 	b := Block{'B', 'R'}
-	if b.HasLetter('E') {
-		t.Error()
-	}
+	assert.True(t, !b.HasLetter('E'))
 }
 
 func TestCopyBlocks(t *testing.T) {
