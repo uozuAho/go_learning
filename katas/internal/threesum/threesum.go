@@ -93,3 +93,19 @@ func binFind(nums []int, num int, lo int) int {
 	}
 	return -1
 }
+
+// idea: keep count seen ints & pair sums
+/*
+ 1     seen: (1: 1)
+ 2     seen: (1: 1, 2: 1)           sums (3: 1,2)
+-1     seen: (-1: 1, 1: 1, 2: 1).   sums (3: (1,2) 0: (1,-1), 1: (2,-1))
+*/
+
+// idea2 (from other leetcode solution)
+// -1   0    1     3    6      <-- sort input
+//  i   j               k      <-- fix i, set j & k to opposite ends
+//  i   j          k           <-- while sum > 0, k-- (opposite for j)
+//
+// do for all i in range(nums)
+// to prevent dupes, incr/decr j/k while they see the same value
+// maybe speedup: binsearch j & k
