@@ -6,30 +6,34 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestNaive(t *testing.T) {
-	nums := []int{-1, 0, 1}
-	assert.Equal(t, [][]int{nums}, Naive(nums))
+type ThreeSumFunc func(nums []int) [][]int
+
+var ThreeSumImpls = []struct {
+	name string
+	fn   ThreeSumFunc
+}{
+	{"NaiveTwoSum", Naive},
+	{"SortThenBinSearchTwoSum", BinSearch},
 }
 
-func TestNaive2(t *testing.T) {
-	nums := []int{-100, -70, -60, 110, 120, 130, 160}
-	expected := [][]int{{-100, -60, 160}, {-70, -60, 130}}
-	assert.Equal(t, expected, Naive(nums))
-}
+func TestImpls(t *testing.T) {
+	cases := []struct {
+		nums     []int
+		expected [][]int
+	}{
+		{[]int{-1, 0, 1}, [][]int{{-1, 0, 1}}},
+		{[]int{-1, 0, 1, 2, -1, -4}, [][]int{{-1, 0, 1}, {-1, -1, 2}}},
+		{[]int{-100, -70, -60, 110, 120, 130, 160}, [][]int{{-100, -60, 160}, {-70, -60, 130}}},
+	}
 
-func TestNaive3(t *testing.T) {
-	nums := []int{-1, 0, 1, 2, -1, -4}
-	expected := [][]int{{-1, 0, 1}, {-1, -1, 2}}
-	assert.Equal(t, expected, Naive(nums))
-}
-
-func TestBinSearch(t *testing.T) {
-	nums := []int{-1, 0, 1}
-	assert.Equal(t, [][]int{nums}, Naive(nums))
-
-	nums = []int{-100, -70, -60, 110, 120, 130, 160}
-	expected := [][]int{{-100, -60, 160}, {-70, -60, 130}}
-	assert.Equal(t, expected, BinSearch(nums))
+	for _, impl := range ThreeSumImpls {
+		for _, c := range cases {
+			t.Run(impl.name, func(t *testing.T) {
+				actual := impl.fn(c.nums)
+				assert.ElementsMatch(t, c.expected, actual)
+			})
+		}
+	}
 }
 
 func BenchmarkNaiveZeros(b *testing.B) {
@@ -38,8 +42,8 @@ func BenchmarkNaiveZeros(b *testing.B) {
 		size int
 	}{
 		{"10", 10},
-		{"100", 100},
-		{"200", 200},
+		{"20", 20},
+		{"40", 40},
 	}
 
 	for _, c := range cases {
