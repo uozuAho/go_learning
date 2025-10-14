@@ -28,6 +28,30 @@ func Naive(nums []int) [][]int {
 	return triplets
 }
 
+// On^3, no expensive fmt.*
+func NaiveNoFmt(nums []int) [][]int {
+	triplets_set := make(map[[3]int]struct{})
+	triplets := [][]int{}
+	for i := 0; i < len(nums)-2; i++ {
+		for j := i + 1; j < len(nums)-1; j++ {
+			for k := j + 1; k < len(nums); k++ {
+				vi, vj, vk := nums[i], nums[j], nums[k]
+				if vi+vj+vk == 0 {
+					triplet := []int{vi, vj, vk}
+					sort.Ints(triplet)
+					var triplet_arr [3]int
+					copy(triplet_arr[:], triplet)
+					if _, ok := triplets_set[triplet_arr]; !ok {
+						triplets_set[triplet_arr] = struct{}{}
+						triplets = append(triplets, triplet)
+					}
+				}
+			}
+		}
+	}
+	return triplets
+}
+
 // O(n^2 * logn)
 func BinSearch(nums []int) [][]int {
 	sort.Ints(nums)
