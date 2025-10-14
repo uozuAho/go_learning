@@ -53,9 +53,10 @@ func NaiveNoFmt(nums []int) [][]int {
 }
 
 // O(n^2 * logn)
+// brute force first two, binary search for last number
 func BinSearch(nums []int) [][]int {
 	sort.Ints(nums)
-	triplets_set := make(map[string]struct{})
+	triplets_set := make(map[[3]int]struct{})
 	triplets := [][]int{}
 	for i := 0; i < len(nums)-2; i++ {
 		for j := i + 1; j < len(nums)-1; j++ {
@@ -63,9 +64,10 @@ func BinSearch(nums []int) [][]int {
 			want := -vi - vj
 			if k := binFind(nums, want, j+1); k >= 0 {
 				triplet := []int{vi, vj, want}
-				triplet_str := fmt.Sprintf("%v", triplet)
-				if _, ok := triplets_set[triplet_str]; !ok {
-					triplets_set[triplet_str] = struct{}{}
+				var triplet_arr [3]int
+				copy(triplet_arr[:], triplet)
+				if _, ok := triplets_set[triplet_arr]; !ok {
+					triplets_set[triplet_arr] = struct{}{}
 					triplets = append(triplets, triplet)
 				}
 			}
