@@ -14,6 +14,7 @@ var ThreeSumImpls = []struct {
 }{
 	{"NaiveTwoSum", Naive},
 	{"SortThenBinSearchTwoSum", BinSearch},
+	{"NaiveNoFmt", NaiveNoFmt},
 }
 
 func TestImpls(t *testing.T) {
@@ -36,7 +37,7 @@ func TestImpls(t *testing.T) {
 	}
 }
 
-func BenchmarkNaiveZeros(b *testing.B) {
+func BenchmarkImpls(b *testing.B) {
 	cases := []struct {
 		name string
 		size int
@@ -46,14 +47,16 @@ func BenchmarkNaiveZeros(b *testing.B) {
 		{"40", 40},
 	}
 
-	for _, c := range cases {
-		size := c.size
-		zeros := make([]int, size)
+	for _, impl := range ThreeSumImpls {
+		for _, c := range cases {
+			size := c.size
+			zeros := make([]int, size)
 
-		b.Run(c.name, func(b *testing.B) {
-			for b.Loop() {
-				Naive(zeros)
-			}
-		})
+			b.Run(impl.name+c.name, func(b *testing.B) {
+				for b.Loop() {
+					impl.fn(zeros)
+				}
+			})
+		}
 	}
 }
