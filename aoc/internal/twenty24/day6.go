@@ -1,5 +1,75 @@
 package twenty24
 
+import (
+	"errors"
+	"strings"
+)
+
 func Day6() {
 	print("day6")
+}
+
+// 1d representation of a map
+type Map1d struct {
+	Height      int
+	Width       int
+	ObstaclePos map[int]struct{}
+}
+
+func StringToMap1d(s string) (map1d Map1d, guardPos int, guardChar byte, error error) {
+	width := -1
+	height := 0
+	guardPos = -1
+	guardChar = 'X'
+	obstacles := make(map[int]struct{})
+	for rawline := range strings.Lines(s) {
+		line := strings.TrimSpace(rawline)
+		if len(line) == 0 {
+			continue
+		}
+		if width == -1 {
+			width = len(line)
+		}
+		if len(line) != width {
+			return map1d, guardPos, guardChar, errors.New("line lengths differ")
+		}
+
+		height += 1
+
+		for i := 0; i < len(line); i++ {
+			if line[i] != byte('.') {
+				pos := (height-1)*width + i
+				if line[i] == '#' {
+					obstacles[pos] = struct{}{}
+				} else {
+					guardPos = pos
+					guardChar = line[i]
+				}
+			}
+		}
+	}
+
+	return Map1d{
+		Height:      height,
+		Width:       width,
+		ObstaclePos: obstacles,
+	}, guardPos, guardChar, nil
+}
+
+func Map1dToString(m Map1d, guardPos int, guardChar byte) string {
+	chars := []byte{}
+	for y := 0; y < m.Height; y++ {
+		for x := 0; x < m.Width; x++ {
+			pos := y*m.Width + x
+			if pos == guardPos {
+				chars = append(chars, guardChar)
+			}
+			if _, ok := m.ObstaclePos[pos]; ok {
+				chars = append(chars, '#')
+			} else {
+				chars = append(chars, '.')
+			}
+		}
+	}
+	return string(chars)
 }
