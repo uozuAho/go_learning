@@ -58,6 +58,22 @@ func TestStringToMapToString(t *testing.T) {
 	assert.Equal(t, mapstr, Map1dToString(map1d, guardPos, guardChar))
 }
 
+func TestGoesUp(t *testing.T) {
+	state := `
+		....
+		.^..
+		....`
+	expectedNext := trimLines(`
+		.^..
+		....
+		....`)
+
+	smg, err := StringToMapWithGuard(state)
+	assert.NoError(t, err)
+	smg.Next()
+	assert.Equal(t, expectedNext, smg.String())
+}
+
 func asdf() {
 	// 	mymap := "....#.....
 	// .........#

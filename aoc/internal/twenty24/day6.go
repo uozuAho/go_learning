@@ -18,6 +18,35 @@ type Map1d struct {
 	ObstaclePos map[int]struct{}
 }
 
+type GuardState struct {
+	Pos  int
+	Char byte
+}
+
+type MapWithGuard struct {
+	Map   Map1d
+	Guard GuardState
+}
+
+func (m *MapWithGuard) Next() {
+	m.Guard.Pos -= m.Map.Width
+}
+
+func (m *MapWithGuard) String() string {
+	return Map1dToString(m.Map, m.Guard.Pos, m.Guard.Char)
+}
+
+func StringToMapWithGuard(s string) (MapWithGuard, error) {
+	map1d, guardPos, guardChar, err := StringToMap1d(s)
+	if err != nil {
+		return MapWithGuard{}, err
+	}
+	return MapWithGuard{
+		Map:   map1d,
+		Guard: GuardState{Pos: guardPos, Char: guardChar},
+	}, nil
+}
+
 func StringToMap1d(s string) (map1d Map1d, guardPos int, guardChar byte, error error) {
 	width := -1
 	height := 0
