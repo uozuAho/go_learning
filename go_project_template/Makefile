@@ -1,8 +1,10 @@
 .PHONY: deps fmt lint test build
 
-deps:
-	go get -u ./...
+tidy-deps:
 	go mod tidy
+
+update-deps:
+	go get -u ./...
 
 fmt:
 	go fmt ./...
@@ -19,3 +21,6 @@ run:
 
 build:
 	go build -o bin/mycli ./cmd/mycli
+
+# precommit
+pc: tidy-deps fmt test build
