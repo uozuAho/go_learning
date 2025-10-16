@@ -1,7 +1,9 @@
 package twenty24
 
 import (
+	"aoc/internal/utils"
 	"errors"
+	"slices"
 	"strings"
 )
 
@@ -63,13 +65,13 @@ func Map1dToString(m Map1d, guardPos int, guardChar byte) string {
 			pos := y*m.Width + x
 			if pos == guardPos {
 				chars = append(chars, guardChar)
-			}
-			if _, ok := m.ObstaclePos[pos]; ok {
+			} else if _, ok := m.ObstaclePos[pos]; ok {
 				chars = append(chars, '#')
 			} else {
 				chars = append(chars, '.')
 			}
 		}
+		chars = slices.Concat(chars, []byte(utils.Newline()))
 	}
 	return string(chars)
 }
