@@ -1,10 +1,9 @@
 package main
 
 import (
-	"aoc/internal/maths"
-	"fmt"
+	"aoc/internal/twenty24"
 )
 
 func main() {
-	fmt.Println("hi. 2 + 2 = ", maths.Sum(2, 2))
+	twenty24.Day6()
 }
