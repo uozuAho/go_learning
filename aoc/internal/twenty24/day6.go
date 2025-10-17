@@ -29,7 +29,39 @@ type MapWithGuard struct {
 }
 
 func (m *MapWithGuard) Next() {
-	m.Guard.Pos -= m.Map.Width
+	if _, obstacleInFront := m.Map.ObstaclePos[m.posInFront()]; obstacleInFront {
+		m.Guard.Char = turnRight(m.Guard.Char)
+	} else {
+		m.Guard.Pos = m.posInFront()
+	}
+}
+
+func turnRight(guardChar byte) byte {
+	switch guardChar {
+	case '^':
+		return '>'
+	case '>':
+		return 'v'
+	case 'v':
+		return '<'
+	case '<':
+		return '^'
+	}
+	panic("invalid guard char " + string(guardChar))
+}
+
+func (m MapWithGuard) posInFront() int {
+	switch m.Guard.Char {
+	case '^':
+		return m.Guard.Pos - m.Map.Width
+	case '>':
+		return m.Guard.Pos + 1
+	case 'v':
+		return m.Guard.Pos + m.Map.Width
+	case '<':
+		return m.Guard.Pos - 1
+	}
+	panic("invalid guard char " + string(m.Guard.Char))
 }
 
 func (m *MapWithGuard) String() string {

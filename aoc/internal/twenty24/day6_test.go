@@ -74,6 +74,38 @@ func TestGoesUp(t *testing.T) {
 	assert.Equal(t, expectedNext, smg.String())
 }
 
+func TestGoesRight(t *testing.T) {
+	state := `
+		.#..
+		.^..
+		....`
+	expectedNext := trimLines(`
+		.#..
+		.>..
+		....`)
+
+	smg, err := StringToMapWithGuard(state)
+	assert.NoError(t, err)
+	smg.Next()
+	assert.Equal(t, expectedNext, smg.String())
+}
+
+func TestGoesOffMap(t *testing.T) {
+	state := `
+		.^..
+		....
+		....`
+	expectedNext := trimLines(`
+		....
+		....
+		....`)
+
+	smg, err := StringToMapWithGuard(state)
+	assert.NoError(t, err)
+	smg.Next()
+	assert.Equal(t, expectedNext, smg.String())
+}
+
 func asdf() {
 	// 	mymap := "....#.....
 	// .........#
