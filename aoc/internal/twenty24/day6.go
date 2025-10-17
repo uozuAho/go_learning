@@ -9,8 +9,15 @@ import (
 	"strings"
 )
 
-func Day6() {
-	print("day6")
+func Day6(inputMap string) {
+	smg, err := StringToMapWithGuard(inputMap)
+	if err != nil {
+		panic(err)
+	}
+	for smg.IsGuardOnMap() {
+		smg.Next()
+	}
+	println(smg.NumVisited())
 }
 
 // 1d representation of a map
