@@ -45,7 +45,9 @@ func (m *MapWithGuard) Next() {
 	} else {
 		m.Guard.Pos = m.posInFront()
 	}
-	m.Visited[m.Guard.Pos] = struct{}{}
+	if m.IsGuardOnMap() {
+		m.Visited[m.Guard.Pos] = struct{}{}
+	}
 }
 
 func turnRight(guardChar byte) byte {
@@ -85,10 +87,12 @@ func StringToMapWithGuard(s string) (MapWithGuard, error) {
 	if err != nil {
 		return MapWithGuard{}, err
 	}
+	visited := make(map[int]struct{})
+	visited[guardPos] = struct{}{}
 	return MapWithGuard{
 		Map:     map1d,
 		Guard:   GuardState{Pos: guardPos, Char: guardChar},
-		Visited: make(map[int]struct{}),
+		Visited: visited,
 	}, nil
 }
 

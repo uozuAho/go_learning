@@ -20,6 +20,27 @@ func trimLines(str string) string {
 	return out
 }
 
+// func TestExampleNumVisited(t *testing.T) {
+// 	mapstr := `
+// 		....#.....
+// 		.........#
+// 		..........
+// 		..#.......
+// 		.......#..
+// 		..........
+// 		.#..^.....
+// 		........#.
+// 		#.........
+// 		......#...`
+
+// 	smg, err := StringToMapWithGuard(mapstr)
+// 	assert.NoError(t, err)
+// 	for smg.IsGuardOnMap() {
+// 		smg.Next()
+// 	}
+// 	assert.Equal(t, 41, smg.NumVisited())
+// }
+
 func TestStringToMap(t *testing.T) {
 	mapstr := `
 		....#.....
@@ -106,7 +127,7 @@ func TestGoesOffMap(t *testing.T) {
 	assert.Equal(t, expectedNext, smg.String())
 }
 
-func TestTotalVisited(t *testing.T) {
+func TestVisited(t *testing.T) {
 	startState := `
 		....
 		....
@@ -117,5 +138,10 @@ func TestTotalVisited(t *testing.T) {
 	for smg.IsGuardOnMap() {
 		smg.Next()
 	}
+	visited := make([]int, 0, len(smg.Visited))
+	for k := range smg.Visited {
+		visited = append(visited, k)
+	}
+	assert.ElementsMatch(t, visited, []int{1, 5, 9})
 	assert.Equal(t, 3, smg.NumVisited())
 }
