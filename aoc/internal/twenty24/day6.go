@@ -1,3 +1,5 @@
+// https://adventofcode.com/2024/day/6
+
 package twenty24
 
 import (
@@ -24,8 +26,17 @@ type GuardState struct {
 }
 
 type MapWithGuard struct {
-	Map   Map1d
-	Guard GuardState
+	Map     Map1d
+	Guard   GuardState
+	Visited map[int]struct{}
+}
+
+func (m MapWithGuard) NumVisited() int {
+	return len(m.Visited)
+}
+
+func (m MapWithGuard) IsGuardOnMap() bool {
+	return m.Guard.Pos >= 0 && m.Guard.Pos < m.Map.Height*m.Map.Width
 }
 
 func (m *MapWithGuard) Next() {
@@ -34,6 +45,7 @@ func (m *MapWithGuard) Next() {
 	} else {
 		m.Guard.Pos = m.posInFront()
 	}
+	m.Visited[m.Guard.Pos] = struct{}{}
 }
 
 func turnRight(guardChar byte) byte {
@@ -74,8 +86,9 @@ func StringToMapWithGuard(s string) (MapWithGuard, error) {
 		return MapWithGuard{}, err
 	}
 	return MapWithGuard{
-		Map:   map1d,
-		Guard: GuardState{Pos: guardPos, Char: guardChar},
+		Map:     map1d,
+		Guard:   GuardState{Pos: guardPos, Char: guardChar},
+		Visited: make(map[int]struct{}),
 	}, nil
 }
 
