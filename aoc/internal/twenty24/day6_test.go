@@ -20,26 +20,26 @@ func trimLines(str string) string {
 	return out
 }
 
-// func TestExampleNumVisited(t *testing.T) {
-// 	mapstr := `
-// 		....#.....
-// 		.........#
-// 		..........
-// 		..#.......
-// 		.......#..
-// 		..........
-// 		.#..^.....
-// 		........#.
-// 		#.........
-// 		......#...`
+func TestExampleNumVisited(t *testing.T) {
+	mapstr := `
+		....#.....
+		.........#
+		..........
+		..#.......
+		.......#..
+		..........
+		.#..^.....
+		........#.
+		#.........
+		......#...`
 
-// 	smg, err := StringToMapWithGuard(mapstr)
-// 	assert.NoError(t, err)
-// 	for smg.IsGuardOnMap() {
-// 		smg.Next()
-// 	}
-// 	assert.Equal(t, 41, smg.NumVisited())
-// }
+	smg, err := StringToMapWithGuard(mapstr)
+	assert.NoError(t, err)
+	for smg.IsGuardOnMap() {
+		smg.Next()
+	}
+	assert.Equal(t, 41, smg.NumVisited())
+}
 
 func TestStringToMap(t *testing.T) {
 	mapstr := `
