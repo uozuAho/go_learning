@@ -36,6 +36,42 @@ func StructModCopyDemo() {
 	fmt.Println()
 	fmt.Println("--------------")
 	fmt.Println()
+	fmt.Println("Naive copy + modify:")
+	mystruct = makeStruct()
+	fmt.Println("original:")
+	fmt.Println(mystruct)
+	copy := mystruct.naiveCopy()
+	fmt.Println("copy:")
+	fmt.Println(copy)
+	fmt.Println()
+	fmt.Println("modify copy...")
+	copy.modWithPointer()
+	fmt.Println("original:")
+	fmt.Println(mystruct)
+	fmt.Println("copy:")
+	fmt.Println(copy)
+	fmt.Println()
+	fmt.Println("Modifying the copy affects the original's map, as")
+	fmt.Println("the map points to the same data. Primitive fields are")
+	fmt.Println("copied on assign (in naiveCopy)")
+	fmt.Println("--------------")
+	fmt.Println()
+	fmt.Println("Deep copy + modify:")
+	mystruct = makeStruct()
+	fmt.Println("original:")
+	fmt.Println(mystruct)
+	copy = mystruct.deepCopy()
+	fmt.Println("copy:")
+	fmt.Println(copy)
+	fmt.Println()
+	fmt.Println("modify copy...")
+	copy.modWithPointer()
+	fmt.Println("original:")
+	fmt.Println(mystruct)
+	fmt.Println("copy:")
+	fmt.Println(copy)
+	fmt.Println()
+	fmt.Println("--------------")
 }
 
 func makeStruct() MyStruct2 {
@@ -54,4 +90,18 @@ func (s *MyStruct2) modWithPointer() {
 	s.MySlice = append(s.MySlice, 1)
 	s.MyMap[123] = 1
 	s.MyStr.AnotherInt += 1
+}
+
+func (s MyStruct2) naiveCopy() MyStruct2 {
+	s2 := s
+	return s2
+}
+
+func (s MyStruct2) deepCopy() MyStruct2 {
+	s2 := s
+	s2.MyMap = make(map[int]int)
+	for key := range s.MyMap {
+		s2.MyMap[key] = s.MyMap[key]
+	}
+	return s2
 }
