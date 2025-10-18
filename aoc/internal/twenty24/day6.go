@@ -18,6 +18,8 @@ func Day6(inputMap string) {
 		smg.Next()
 	}
 	println(smg.NumVisited())
+	println()
+	println(smg.VisitedString())
 }
 
 // 1d representation of a map
@@ -33,9 +35,11 @@ type GuardState struct {
 }
 
 type MapWithGuard struct {
-	Map     Map1d
-	Guard   GuardState
-	Visited map[int]struct{}
+	Map        Map1d
+	Guard      GuardState
+	Visited    map[int]struct{}
+	GuardStart GuardState
+	GuardExit  GuardState
 }
 
 func (m *MapWithGuard) VisitedString() string {
@@ -67,6 +71,7 @@ func (m *MapWithGuard) IsGuardOnMap() bool {
 }
 
 func (m *MapWithGuard) Next() {
+	prevGuard := m.Guard
 	if _, obstacleInFront := m.Map.ObstaclePos[m.posInFront()]; obstacleInFront {
 		m.Guard.Char = turnRight(m.Guard.Char)
 	} else {
@@ -74,6 +79,8 @@ func (m *MapWithGuard) Next() {
 	}
 	if m.IsGuardOnMap() {
 		m.Visited[m.Guard.Pos] = struct{}{}
+	} else {
+		m.GuardExit = prevGuard
 	}
 }
 
@@ -117,9 +124,10 @@ func StringToMapWithGuard(s string) (MapWithGuard, error) {
 	visited := make(map[int]struct{})
 	visited[guardPos] = struct{}{}
 	return MapWithGuard{
-		Map:     map1d,
-		Guard:   GuardState{Pos: guardPos, Char: guardChar},
-		Visited: visited,
+		Map:        map1d,
+		Guard:      GuardState{Pos: guardPos, Char: guardChar},
+		Visited:    visited,
+		GuardStart: GuardState{Pos: guardPos, Char: guardChar},
 	}, nil
 }
 

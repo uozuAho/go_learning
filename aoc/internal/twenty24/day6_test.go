@@ -74,6 +74,31 @@ func TestPrintVisited(t *testing.T) {
 	assert.Equal(t, expectedVisited, smg.VisitedString())
 }
 
+func TestStartAndExit(t *testing.T) {
+	startState := `
+		....#.....
+		.........#
+		..........
+		..#.......
+		.......#..
+		..........
+		.#..^.....
+		........#.
+		#.........
+		......#...`
+
+	expectedStart := GuardState{Pos: 64, Char: '^'}
+	expectedExit := GuardState{Pos: 97, Char: 'v'}
+
+	smg, err := StringToMapWithGuard(startState)
+	assert.NoError(t, err)
+	for smg.IsGuardOnMap() {
+		smg.Next()
+	}
+	assert.Equal(t, expectedStart, smg.GuardStart)
+	assert.Equal(t, expectedExit, smg.GuardExit)
+}
+
 func TestStringToMap(t *testing.T) {
 	mapstr := `
 		....#.....
