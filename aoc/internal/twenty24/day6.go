@@ -20,6 +20,9 @@ func Day6(inputMap string) {
 		smg.Next()
 	}
 	println(smg.NumVisited())
+
+	smg, _ = StringToMapWithGuard(inputMap)
+	println(len(smg.FindLoopObstacles()))
 }
 
 // 1d representation of a map
