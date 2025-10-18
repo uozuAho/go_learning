@@ -7,6 +7,8 @@ import (
 	"errors"
 	"slices"
 	"strings"
+
+	"github.com/fatih/color"
 )
 
 func Day6(inputMap string) {
@@ -47,7 +49,13 @@ func (m *MapWithGuard) VisitedString() string {
 	for y := 0; y < m.Map.Height; y++ {
 		for x := 0; x < m.Map.Width; x++ {
 			pos := y*m.Map.Width + x
-			if pos == m.Guard.Pos {
+			if pos == m.GuardStart.Pos {
+				str := color.RedString(string(m.GuardStart.Char))
+				chars = append(chars, []byte(str)...)
+			} else if pos == m.GuardExit.Pos {
+				str := color.RedString(string(m.GuardExit.Char))
+				chars = append(chars, []byte(str)...)
+			} else if pos == m.Guard.Pos {
 				chars = append(chars, m.Guard.Char)
 			} else if _, ok := m.Visited[pos]; ok {
 				chars = append(chars, 'X')

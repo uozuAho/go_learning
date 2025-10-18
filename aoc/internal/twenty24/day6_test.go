@@ -54,6 +54,7 @@ func TestPrintVisited(t *testing.T) {
 		#.........
 		......#...`
 
+	// note that color codes are disabled when running tests
 	expectedVisited := trimLines(`
 		....#.....
 		....XXXXX#
@@ -61,10 +62,10 @@ func TestPrintVisited(t *testing.T) {
 		..#.X...X.
 		..XXXXX#X.
 		..X.X.X.X.
-		.#XXXXXXX.
+		.#XX^XXXX.
 		.XXXXXXX#.
 		#XXXXXXX..
-		......#X..`)
+		......#v..`)
 
 	smg, err := StringToMapWithGuard(startState)
 	assert.NoError(t, err)
