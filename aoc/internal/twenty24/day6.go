@@ -42,6 +42,20 @@ type MapWithGuard struct {
 	GuardExit  GuardState
 }
 
+func (m *MapWithGuard) HasLoop() bool {
+	prevGuardStates := make(map[GuardState]struct{})
+	loopDetected := false
+	for m.IsGuardOnMap() && !loopDetected {
+		if _, ok := prevGuardStates[m.Guard]; ok {
+			loopDetected = true
+			break
+		}
+		prevGuardStates[m.Guard] = struct{}{}
+		m.Next()
+	}
+	return loopDetected
+}
+
 func (m *MapWithGuard) VisitedString() string {
 	chars := []byte{}
 	for y := 0; y < m.Map.Height; y++ {
