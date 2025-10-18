@@ -19,6 +19,9 @@ bench:
 run:
 	go run ./cmd/mycli
 
+stdin:
+	xclip -o | go run ./cmd/mycli
+
 build:
 	go build -o bin/mycli ./cmd/mycli
 

@@ -41,6 +41,39 @@ func TestExampleNumVisited(t *testing.T) {
 	assert.Equal(t, 41, smg.NumVisited())
 }
 
+func TestPrintVisited(t *testing.T) {
+	startState := `
+		....#.....
+		.........#
+		..........
+		..#.......
+		.......#..
+		..........
+		.#..^.....
+		........#.
+		#.........
+		......#...`
+
+	expectedVisited := trimLines(`
+		....#.....
+		....XXXXX#
+		....X...X.
+		..#.X...X.
+		..XXXXX#X.
+		..X.X.X.X.
+		.#XXXXXXX.
+		.XXXXXXX#.
+		#XXXXXXX..
+		......#X..`)
+
+	smg, err := StringToMapWithGuard(startState)
+	assert.NoError(t, err)
+	for smg.IsGuardOnMap() {
+		smg.Next()
+	}
+	assert.Equal(t, expectedVisited, smg.VisitedString())
+}
+
 func TestStringToMap(t *testing.T) {
 	mapstr := `
 		....#.....

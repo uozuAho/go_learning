@@ -38,11 +38,31 @@ type MapWithGuard struct {
 	Visited map[int]struct{}
 }
 
-func (m MapWithGuard) NumVisited() int {
+func (m *MapWithGuard) VisitedString() string {
+	chars := []byte{}
+	for y := 0; y < m.Map.Height; y++ {
+		for x := 0; x < m.Map.Width; x++ {
+			pos := y*m.Map.Width + x
+			if pos == m.Guard.Pos {
+				chars = append(chars, m.Guard.Char)
+			} else if _, ok := m.Visited[pos]; ok {
+				chars = append(chars, 'X')
+			} else if _, ok := m.Map.ObstaclePos[pos]; ok {
+				chars = append(chars, '#')
+			} else {
+				chars = append(chars, '.')
+			}
+		}
+		chars = slices.Concat(chars, []byte(utils.Newline()))
+	}
+	return string(chars)
+}
+
+func (m *MapWithGuard) NumVisited() int {
 	return len(m.Visited)
 }
 
-func (m MapWithGuard) IsGuardOnMap() bool {
+func (m *MapWithGuard) IsGuardOnMap() bool {
 	return m.Guard.Pos >= 0 && m.Guard.Pos < m.Map.Height*m.Map.Width
 }
 
