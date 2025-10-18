@@ -92,7 +92,32 @@ func TestSampleProblemHas6Loopers(t *testing.T) {
 
 	smg, err := StringToMapWithGuard(mapstr)
 	assert.NoError(t, err)
-	assert.Equal(t, 6, len(smg.FindLoopObstacles()))
+	assert.Equal(t, 6, len(smg.FindLoopObstacles1()))
+}
+
+func TestSampleProblemHas6Loopers2(t *testing.T) {
+	mapstr := `
+		....#.....
+		.........#
+		..........
+		..#.......
+		.......#..
+		..........
+		.#..^.....
+		........#.
+		#.........
+		......#...`
+
+	smg, err := StringToMapWithGuard(mapstr)
+	assert.NoError(t, err)
+	assert.Equal(t, 6, len(smg.FindLoopObstacles2()))
+}
+
+type LoopFinderImpl func(MapWithGuard) []int
+
+type LoopFinderImpls struct {
+	name string
+	impl LoopFinderImpl
 }
 
 func TestPrintVisited(t *testing.T) {

@@ -5,8 +5,10 @@ package twenty24
 import (
 	"aoc/internal/utils"
 	"errors"
+	"runtime"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/fatih/color"
 )
@@ -22,7 +24,7 @@ func Day6(inputMap string) {
 	println(smg.NumVisited())
 
 	smg, _ = StringToMapWithGuard(inputMap)
-	println(len(smg.FindLoopObstacles()))
+	println(len(smg.FindLoopObstacles2()))
 }
 
 // 1d representation of a map
@@ -58,7 +60,8 @@ func (m MapWithGuard) Copy() MapWithGuard {
 	return m2
 }
 
-func (m *MapWithGuard) FindLoopObstacles() []int {
+// first & slowest
+func (m *MapWithGuard) FindLoopObstacles1() []int {
 	obs := []int{}
 	for i := 0; i < m.Map.Height*m.Map.Width; i++ {
 		tempMap := m.Copy()
@@ -67,6 +70,61 @@ func (m *MapWithGuard) FindLoopObstacles() []int {
 			obs = append(obs, i)
 		}
 	}
+	return obs
+}
+
+// only test visited locations. Still pretty slow
+func (m *MapWithGuard) FindLoopObstacles2() []int {
+	m2 := m.Copy()
+	for m2.IsGuardOnMap() {
+		m2.Next()
+	}
+
+	obs := []int{}
+	for i := range m2.Visited {
+		tempMap := m.Copy()
+		tempMap.Map.ObstaclePos[i] = struct{}{}
+		if tempMap.HasLoop() {
+			obs = append(obs, i)
+		}
+	}
+	return obs
+}
+
+func (m *MapWithGuard) FindLoopObstaclesParallel() []int {
+	m2 := m.Copy()
+	for m2.IsGuardOnMap() {
+		m2.Next()
+	}
+
+	var (
+		mu  sync.Mutex
+		wg  sync.WaitGroup
+		obs []int
+	)
+
+	workerLimit := runtime.NumCPU()
+	sem := make(chan struct{}, workerLimit)
+
+	for i := range m2.Visited {
+		wg.Add(1)
+		sem <- struct{}{} // acquire a worker slot
+
+		go func(i int) {
+			defer wg.Done()
+			defer func() { <-sem }() // release the worker slot
+
+			tempMap := m.Copy()
+			tempMap.Map.ObstaclePos[i] = struct{}{}
+			if tempMap.HasLoop() {
+				mu.Lock()
+				obs = append(obs, i)
+				mu.Unlock()
+			}
+		}(i)
+	}
+
+	wg.Wait()
 	return obs
 }
 
