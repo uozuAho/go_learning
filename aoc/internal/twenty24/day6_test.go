@@ -77,6 +77,24 @@ func TestDetectsLoop(t *testing.T) {
 	assert.True(t, smg.HasLoop())
 }
 
+func TestSampleProblemHas6Loopers(t *testing.T) {
+	mapstr := `
+		....#.....
+		.........#
+		..........
+		..#.......
+		.......#..
+		..........
+		.#.#^.....
+		........#.
+		#.........
+		......#...`
+
+	smg, err := StringToMapWithGuard(mapstr)
+	assert.NoError(t, err)
+	assert.Equal(t, 6, len(smg.FindLoopObstacles()))
+}
+
 func TestPrintVisited(t *testing.T) {
 	startState := `
 		....#.....

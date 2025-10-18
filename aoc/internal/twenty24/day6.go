@@ -42,6 +42,10 @@ type MapWithGuard struct {
 	GuardExit  GuardState
 }
 
+func (m MapWithGuard) FindLoopObstacles() []int {
+	return []int{}
+}
+
 func (m *MapWithGuard) HasLoop() bool {
 	prevGuardStates := make(map[GuardState]struct{})
 	loopDetected := false
