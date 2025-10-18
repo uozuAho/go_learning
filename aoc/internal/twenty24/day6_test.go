@@ -170,9 +170,9 @@ func TestGoesRight(t *testing.T) {
 	assert.Equal(t, expectedNext, smg.String())
 }
 
-func TestGoesOffMap(t *testing.T) {
+func TestDoesNotWrap(t *testing.T) {
 	state := `
-		.^..
+		...>
 		....
 		....`
 	expectedNext := trimLines(`

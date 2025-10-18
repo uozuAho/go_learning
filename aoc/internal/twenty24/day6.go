@@ -20,8 +20,6 @@ func Day6(inputMap string) {
 		smg.Next()
 	}
 	println(smg.NumVisited())
-	println()
-	println(smg.VisitedString())
 }
 
 // 1d representation of a map
@@ -111,10 +109,16 @@ func (m MapWithGuard) posInFront() int {
 	case '^':
 		return m.Guard.Pos - m.Map.Width
 	case '>':
+		if m.Guard.Pos%m.Map.Width == m.Map.Width-1 {
+			return -1
+		}
 		return m.Guard.Pos + 1
 	case 'v':
 		return m.Guard.Pos + m.Map.Width
 	case '<':
+		if m.Guard.Pos%m.Map.Width == 0 {
+			return -1
+		}
 		return m.Guard.Pos - 1
 	}
 	panic("invalid guard char " + string(m.Guard.Char))
