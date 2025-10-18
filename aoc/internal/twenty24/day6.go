@@ -42,8 +42,29 @@ type MapWithGuard struct {
 	GuardExit  GuardState
 }
 
-func (m MapWithGuard) FindLoopObstacles() []int {
-	return []int{}
+func (m MapWithGuard) Copy() MapWithGuard {
+	m2 := m
+	m2.Visited = make(map[int]struct{}) // todo: copy instead of re-init
+
+	// deep copy map obstacles
+	m2.Map.ObstaclePos = make(map[int]struct{})
+	for x := range m.Map.ObstaclePos {
+		m2.Map.ObstaclePos[x] = struct{}{}
+	}
+
+	return m2
+}
+
+func (m *MapWithGuard) FindLoopObstacles() []int {
+	obs := []int{}
+	for i := 0; i < m.Map.Height*m.Map.Width; i++ {
+		tempMap := m.Copy()
+		tempMap.Map.ObstaclePos[i] = struct{}{}
+		if tempMap.HasLoop() {
+			obs = append(obs, i)
+		}
+	}
+	return obs
 }
 
 func (m *MapWithGuard) HasLoop() bool {
