@@ -24,7 +24,7 @@ func Day6(inputMap string) {
 	println(smg.NumVisited())
 
 	smg, _ = StringToMapWithGuard(inputMap)
-	println(len(smg.FindLoopObstacles2()))
+	println(len(smg.FindLoopObstaclesParallel()))
 }
 
 // 1d representation of a map
@@ -91,6 +91,7 @@ func (m *MapWithGuard) FindLoopObstacles2() []int {
 	return obs
 }
 
+// parallel version of 2. Fast!
 func (m *MapWithGuard) FindLoopObstaclesParallel() []int {
 	m2 := m.Copy()
 	for m2.IsGuardOnMap() {

@@ -2,6 +2,7 @@ package twenty24
 
 import (
 	"aoc/internal/utils"
+	"os"
 	"strings"
 	"testing"
 
@@ -18,6 +19,21 @@ func trimLines(str string) string {
 		out += trimmed + utils.Newline()
 	}
 	return out
+}
+
+func TestCanReadRealData(t *testing.T) {
+	data, err := os.ReadFile("../../realdata/2024/day6.txt")
+	if err != nil {
+		panic(err)
+	}
+	mapstr := string(data)
+
+	smg, err := StringToMapWithGuard(mapstr)
+	assert.NoError(t, err)
+	for smg.IsGuardOnMap() {
+		smg.Next()
+	}
+	assert.Equal(t, 5242, smg.NumVisited())
 }
 
 func TestExampleNumVisited(t *testing.T) {
@@ -93,31 +109,8 @@ func TestSampleProblemHas6Loopers(t *testing.T) {
 	smg, err := StringToMapWithGuard(mapstr)
 	assert.NoError(t, err)
 	assert.Equal(t, 6, len(smg.FindLoopObstacles1()))
-}
-
-func TestSampleProblemHas6Loopers2(t *testing.T) {
-	mapstr := `
-		....#.....
-		.........#
-		..........
-		..#.......
-		.......#..
-		..........
-		.#..^.....
-		........#.
-		#.........
-		......#...`
-
-	smg, err := StringToMapWithGuard(mapstr)
-	assert.NoError(t, err)
 	assert.Equal(t, 6, len(smg.FindLoopObstacles2()))
-}
-
-type LoopFinderImpl func(MapWithGuard) []int
-
-type LoopFinderImpls struct {
-	name string
-	impl LoopFinderImpl
+	assert.Equal(t, 6, len(smg.FindLoopObstaclesParallel()))
 }
 
 func TestPrintVisited(t *testing.T) {
