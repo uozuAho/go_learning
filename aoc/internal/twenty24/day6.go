@@ -91,7 +91,9 @@ func (m *MapWithGuard) FindLoopObstacles2() []int {
 	return obs
 }
 
-// parallel version of 2. Fast!
+// parallel version of 2. Faster. Not sure it's idiomatic go though, it uses
+// shared mem. Try rewriting using only channels and goroutines. Also, get rid
+// of the map copy - that's a big slowdown.
 func (m *MapWithGuard) FindLoopObstaclesParallel() []int {
 	m2 := m.Copy()
 	for m2.IsGuardOnMap() {
